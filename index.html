@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nishant Singh — AI/ML Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#FAFBFC;--bg-alt:#F1F5F9;--text:#0F172A;--text-secondary:#475569;
+  --accent:#2563EB;--accent-hover:#1D4ED8;--border:#E2E8F0;
+  --card-bg:#FFFFFF;--tag-bg:#EFF6FF;--tag-text:#1E40AF;
+  --green:#059669;--green-bg:#ECFDF5;--green-text:#065F46;
+  --serif:'Source Serif 4',Georgia,serif;--sans:'Inter',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--sans);color:var(--text);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none;transition:color .2s}
+a:hover{color:var(--accent-hover)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,251,252,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 1px 8px rgba(0,0,0,.06)}
+.nav-inner{max-width:1080px;margin:0 auto;padding:0 2rem;height:60px;display:flex;align-items:center;justify-content:space-between}
+.nav-name{font-family:var(--serif);font-size:1.15rem;font-weight:700;color:var(--text);letter-spacing:-.02em}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{font-size:.875rem;font-weight:500;color:var(--text-secondary);transition:color .2s}
+.nav-links a:hover{color:var(--accent)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);margin:5px 0;transition:all .3s}
+
+/* HERO */
+.hero{padding:10rem 2rem 5rem;max-width:1080px;margin:0 auto}
+.hero-eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem}
+.hero h1{font-family:var(--serif);font-size:clamp(2.4rem,5vw,3.6rem);font-weight:700;line-height:1.15;letter-spacing:-.03em;color:var(--text);margin-bottom:1.25rem}
+.hero-sub{font-size:1.1rem;color:var(--text-secondary);max-width:600px;line-height:1.7;margin-bottom:2rem}
+.hero-links{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.4rem;border-radius:8px;font-size:.875rem;font-weight:600;transition:all .2s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover);color:#fff;transform:translateY(-1px);box-shadow:0 4px 12px rgba(37,99,235,.25)}
+.btn-outline{border:1.5px solid var(--border);color:var(--text);background:var(--card-bg)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.hero-meta{margin-top:2.5rem;display:flex;gap:2.5rem;flex-wrap:wrap}
+.meta-item{display:flex;flex-direction:column;gap:.15rem}
+.meta-label{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary)}
+.meta-value{font-size:.95rem;font-weight:600;color:var(--text)}
+
+/* SECTIONS */
+section{padding:5rem 2rem}
+.container{max-width:1080px;margin:0 auto}
+.section-label{font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem}
+.section-title{font-family:var(--serif);font-size:1.8rem;font-weight:700;letter-spacing:-.02em;margin-bottom:2.5rem;color:var(--text)}
+section:nth-child(even){background:var(--bg-alt)}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.about-text{font-size:.95rem;color:var(--text-secondary);line-height:1.8}
+.about-text p+p{margin-top:1rem}
+.about-highlights{display:flex;flex-direction:column;gap:1rem}
+.highlight-card{background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:1.25rem 1.5rem;display:flex;align-items:flex-start;gap:1rem}
+.highlight-icon{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.highlight-icon.blue{background:var(--tag-bg);color:var(--accent)}
+.highlight-icon.green{background:var(--green-bg);color:var(--green)}
+.highlight-title{font-size:.85rem;font-weight:600;color:var(--text)}
+.highlight-desc{font-size:.8rem;color:var(--text-secondary);margin-top:.15rem}
+
+/* EDUCATION */
+.edu-timeline{display:flex;flex-direction:column;gap:1.5rem}
+.edu-card{background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:1.75rem 2rem;display:flex;gap:1.5rem;align-items:flex-start;transition:box-shadow .2s}
+.edu-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.edu-icon{width:48px;height:48px;border-radius:10px;background:var(--tag-bg);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.edu-info{flex:1}
+.edu-degree{font-weight:600;font-size:1rem;color:var(--text)}
+.edu-school{font-size:.9rem;color:var(--text-secondary);margin-top:.15rem}
+.edu-date{font-size:.8rem;color:var(--text-secondary);margin-top:.35rem;display:flex;align-items:center;gap:.4rem}
+.edu-badge{display:inline-block;background:var(--green-bg);color:var(--green-text);font-size:.7rem;font-weight:600;padding:.2rem .55rem;border-radius:4px;margin-left:.5rem}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.project-card{background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:1.75rem;display:flex;flex-direction:column;transition:all .25s}
+.project-card:hover{box-shadow:0 6px 20px rgba(0,0,0,.06);transform:translateY(-2px)}
+.project-card.featured{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2rem;padding:2rem}
+.project-type{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem}
+.project-title{font-family:var(--serif);font-size:1.1rem;font-weight:600;color:var(--text);margin-bottom:.6rem;line-height:1.35}
+.project-desc{font-size:.85rem;color:var(--text-secondary);line-height:1.65;flex:1}
+.project-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.tag{font-size:.7rem;font-weight:500;padding:.25rem .6rem;border-radius:5px;background:var(--tag-bg);color:var(--tag-text)}
+.project-link{display:inline-flex;align-items:center;gap:.35rem;margin-top:1rem;font-size:.8rem;font-weight:600;color:var(--accent)}
+.project-link:hover{gap:.55rem}
+.project-link svg{width:14px;height:14px}
+
+/* SKILLS */
+.skills-layout{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.skill-group{background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:1.5rem}
+.skill-group-title{font-size:.8rem;font-weight:600;color:var(--text);margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+.skill-group-title::before{content:'';width:3px;height:14px;border-radius:2px;background:var(--accent)}
+.skill-list{display:flex;flex-wrap:wrap;gap:.4rem}
+.skill-tag{font-size:.75rem;font-weight:500;padding:.3rem .65rem;border-radius:5px;background:var(--bg-alt);color:var(--text-secondary);border:1px solid var(--border)}
+
+/* CERTIFICATIONS */
+.cert-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+.cert-card{background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:1.25rem 1.5rem;display:flex;align-items:flex-start;gap:1rem;transition:box-shadow .2s}
+.cert-card:hover{box-shadow:0 4px 12px rgba(0,0,0,.04)}
+.cert-icon{width:36px;height:36px;border-radius:8px;background:var(--green-bg);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.cert-name{font-size:.88rem;font-weight:600;color:var(--text)}
+.cert-issuer{font-size:.78rem;color:var(--text-secondary);margin-top:.15rem}
+
+/* CONTACT */
+.contact-section{background:var(--text);color:rgb(28, 25, 25);text-align:center;padding:5rem 2rem}
+.contact-section .section-label{color:rgba(16, 11, 11, 0.5)}
+.contact-section .section-title{color:#211f1f}
+.contact-desc{font-size:1rem;color:rgba(25, 24, 24, 0.6);max-width:480px;margin:0 auto 2rem}
+.contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.contact-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.4rem;border-radius:8px;font-size:.875rem;font-weight:600;border:1.5px solid rgba(255,255,255,.2);color:#fff;transition:all .2s}
+.contact-btn:hover{background:rgba(206, 200, 200, 0.1);color:#efe7e7;border-color:rgba(136, 120, 120, 0.4)}
+.contact-btn.primary{background:var(--accent);border-color:var(--accent)}
+.contact-btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+
+/* FOOTER */
+footer{background:var(--text);color:rgba(133, 118, 118, 0.4);text-align:center;padding:1.5rem 2rem;font-size:.78rem;border-top:1px solid rgba(255,255,255,.08)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;background:var(--bg);padding:1.5rem 2rem;border-bottom:1px solid var(--border);gap:1rem}
+  .nav-links.open{display:flex}
+  .hamburger{display:block}
+  .hero{padding:7rem 1.5rem 3rem}
+  .hero h1{font-size:2rem}
+  .hero-meta{gap:1.5rem}
+  .about-grid{grid-template-columns:1fr}
+  .projects-grid{grid-template-columns:1fr}
+  .project-card.featured{grid-template-columns:1fr}
+  .skills-layout{grid-template-columns:1fr}
+  .cert-list{grid-template-columns:1fr}
+  section{padding:3.5rem 1.5rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* SUBTLE ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.animate{animation:fadeUp .6s ease-out both}
+.delay-1{animation-delay:.1s}.delay-2{animation-delay:.2s}.delay-3{animation-delay:.3s}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-name">NS</a>
+    <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-eyebrow animate">AI / ML Engineer</div>
+  <h1 class="animate delay-1">Nishant Singh</h1>
+  <p class="hero-sub animate delay-2">Building end-to-end ML systems, from data pipelines and model training to scalable APIs and user-facing applications. IIT Roorkee &times; HSLU Switzerland.</p>
+  <div class="hero-links animate delay-3">
+    <a href="mailto:nishantpersonalpns@gmail.com" class="btn btn-primary">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Get in Touch
+    </a>
+    <a href="https://github.com/realking46" target="_blank" class="btn btn-outline">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+      GitHub
+    </a>
+    <a href="https://www.linkedin.com/in/nishant-singh-a49517311/" target="_blank" class="btn btn-outline">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      LinkedIn
+    </a>
+  </div>
+  <div class="hero-meta animate delay-3">
+    <div class="meta-item">
+      <span class="meta-label">University</span>
+      <span class="meta-value">IIT Roorkee</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Exchange</span>
+      <span class="meta-value">HSLU, Switzerland</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Focus</span>
+      <span class="meta-value">MLOps &amp; AI Systems</span>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">About</div>
+    <h2 class="section-title">Background</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a B.Tech student at IIT Roorkee, currently on a semester exchange at Hochschule Luzern (HSLU) in Switzerland, focusing on machine learning and intelligent systems.</p>
+        <p>My work spans the full ML lifecycle — from exploratory analysis and model development to containerized deployment and monitoring. I've built MLOps pipelines, NLP credibility systems, computer vision applications, and multimodal search engines, always prioritizing systems that are reproducible and production-ready.</p>
+        <p>I'm driven by the intersection of rigorous engineering and practical AI — building tools that solve real problems with clean, maintainable code.</p>
+      </div>
+      <div class="about-highlights">
+        <div class="highlight-card">
+          <div class="highlight-icon blue">🔬</div>
+          <div>
+            <div class="highlight-title">ML &amp; Deep Learning</div>
+            <div class="highlight-desc">PyTorch, TensorFlow, Scikit-learn — supervised, unsupervised, and deep learning models for vision, NLP, and time series.</div>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon green">⚙️</div>
+          <div>
+            <div class="highlight-title">MLOps &amp; Infrastructure</div>
+            <div class="highlight-desc">End-to-end pipelines with MLflow, Docker, Airflow, and GCP for experiment tracking, versioning, and scalable deployment.</div>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon blue">🛠️</div>
+          <div>
+            <div class="highlight-title">Full-Stack Development</div>
+            <div class="highlight-desc">Node.js, Next.js, Flask, PostgreSQL — building backend APIs, dashboards, and data-driven web applications.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-label">Education</div>
+    <h2 class="section-title">Academic Background</h2>
+    <div class="edu-timeline">
+      <div class="edu-card">
+        <div class="edu-icon">🇨🇭</div>
+        <div class="edu-info">
+          <div class="edu-degree">Semester Exchange — Machine Learning</div>
+          <div class="edu-school">Hochschule Luzern (HSLU), Informatik — Rotkreuz, Switzerland</div>
+          <div class="edu-date">Feb 2026 – Jul 2026 <span class="edu-badge">Current</span></div>
+        </div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon">🎓</div>
+        <div class="edu-info">
+          <div class="edu-degree">Bachelor of Technology — Mechanical Engineering</div>
+          <div class="edu-school">Indian Institute of Technology, Roorkee</div>
+          <div class="edu-date">Aug 2023 – 2027 (Expected)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label">Projects</div>
+    <h2 class="section-title">Selected Work</h2>
+    <div class="projects-grid">
+
+      <!-- Featured -->
+      <div class="project-card featured">
+        <div>
+          <div class="project-type">MLOps · NLP</div>
+          <div class="project-title">Real-Time News Credibility Scoring System</div>
+          <div class="project-desc">An end-to-end MLOps pipeline for real-time news credibility assessment. Automated data ingestion from news APIs and RSS feeds, NLP-based credibility scoring models, experiment tracking with MLflow, orchestration via Apache Airflow, and scalable deployment on GCP (Cloud Run &amp; Vertex AI) with an interactive dashboard.</div>
+          <div class="project-tags">
+            <span class="tag">MLOps</span><span class="tag">NLP</span><span class="tag">GCP</span>
+            <span class="tag">Docker</span><span class="tag">MLflow</span><span class="tag">Airflow</span>
+          </div>
+          <a href="https://github.com/realking46/Real-Time-News-Credibility-Scoring-System" target="_blank" class="project-link">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+        <div>
+          <div class="project-type">Data Science · ML</div>
+          <div class="project-title">Crypto Market Dependence Analysis</div>
+          <div class="project-desc">End-to-end cryptocurrency analysis pipeline examining correlations, volatility patterns, and market regimes across Bitcoin, Ethereum, Solana, XRP, BNB, and TRX. Applied K-Means clustering and PCA for regime detection, built forecasting models tracked with MLflow, and visualized insights through interactive Plotly dashboards.</div>
+          <div class="project-tags">
+            <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span>
+            <span class="tag">MLflow</span><span class="tag">Plotly</span>
+          </div>
+          <a href="https://github.com/realking46/Investigating-Market-Dependence-Between-Bitcoin-and-Major-Altcoins" target="_blank" class="project-link">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-type">Deep Learning · Medical AI</div>
+        <div class="project-title">PCam Metastasis Detection</div>
+        <div class="project-desc">Automated histopathology classification system for detecting lymph node metastases using 327K+ annotated tissue patches. Built with PyTorch, evaluated via ROC-AUC, F1, and confusion matrix analysis.</div>
+        <div class="project-tags">
+          <span class="tag">PyTorch</span><span class="tag">Medical Imaging</span><span class="tag">MLflow</span>
+        </div>
+        <a href="https://github.com/realking46/Pcam-metastasis-detection" target="_blank" class="project-link">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-type">Computer Vision · Robotics</div>
+        <div class="project-title">Track &amp; Surveil — Vision-Based Robot Control</div>
+        <div class="project-desc">Real-time system tracking face and hand gestures to control a robotic head. Integrated MediaPipe, YOLO, and Dynamixel actuators for gesture-based camera zoom, screenshot capture, and face detection.</div>
+        <div class="project-tags">
+          <span class="tag">OpenCV</span><span class="tag">MediaPipe</span><span class="tag">YOLO</span><span class="tag">PySerial</span>
+        </div>
+        <a href="https://github.com/realking46/Track-and-Surveil-Real-Time-Vision-Based-Robot-Control" target="_blank" class="project-link">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-type">Quantum Computing · ML</div>
+        <div class="project-title">Quantum ML Classifiers — VQC</div>
+        <div class="project-desc">Hybrid quantum-classical pipeline using Qiskit's 4-qubit Variational Quantum Classifier. Benchmarked against Logistic Regression, Random Forest, and SVM on both ideal and noisy quantum environments.</div>
+        <div class="project-tags">
+          <span class="tag">Qiskit</span><span class="tag">PCA</span><span class="tag">Quantum ML</span>
+        </div>
+        <a href="https://github.com/realking46/Quantum-Machine-Learning-QML-Classifier" target="_blank" class="project-link">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-type">Search · LLM</div>
+        <div class="project-title">LLM-Powered Semantic Search Engine</div>
+        <div class="project-desc">Blog search engine using Flask, BeautifulSoup, and a locally-run Gemma-3B model via Ollama for classification. SQLite with FTS5 for fast keyword search, pagination, and source linking.</div>
+        <div class="project-tags">
+          <span class="tag">Flask</span><span class="tag">Ollama</span><span class="tag">SQLite FTS5</span>
+        </div>
+        <a href="https://github.com/realking46/LLM-Powered-Semantic-Search-Engine" target="_blank" class="project-link">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-type">Full-Stack · Cloud</div>
+        <div class="project-title">E-commerce Admin Dashboard</div>
+        <div class="project-desc">Full-stack dashboard with Next.js, Prisma, PostgreSQL (Neon), and AWS S3. Secure auth, product CRUD, real-time updates, and production-ready deployment on Vercel.</div>
+        <div class="project-tags">
+          <span class="tag">Next.js</span><span class="tag">Prisma</span><span class="tag">AWS S3</span><span class="tag">PostgreSQL</span>
+        </div>
+        <a href="https://github.com/realking46/Server-Rendered-E-commerce-Product-Management-Dashboard" target="_blank" class="project-link">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label">Skills</div>
+    <h2 class="section-title">Technical Toolkit</h2>
+    <div class="skills-layout">
+      <div class="skill-group">
+        <div class="skill-group-title">Languages</div>
+        <div class="skill-list">
+          <span class="skill-tag">Python</span><span class="skill-tag">C++</span>
+          <span class="skill-tag">JavaScript</span><span class="skill-tag">SQL</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">ML &amp; AI</div>
+        <div class="skill-list">
+          <span class="skill-tag">PyTorch</span><span class="skill-tag">TensorFlow</span>
+          <span class="skill-tag">Scikit-learn</span><span class="skill-tag">OpenCV</span>
+          <span class="skill-tag">MediaPipe</span><span class="skill-tag">YOLO</span>
+          <span class="skill-tag">Pandas</span><span class="skill-tag">NumPy</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">MLOps &amp; DevOps</div>
+        <div class="skill-list">
+          <span class="skill-tag">MLflow</span><span class="skill-tag">Docker</span>
+          <span class="skill-tag">Apache Airflow</span><span class="skill-tag">GCP</span>
+          <span class="skill-tag">AWS S3</span><span class="skill-tag">Git</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Web &amp; Backend</div>
+        <div class="skill-list">
+          <span class="skill-tag">Node.js</span><span class="skill-tag">Express.js</span>
+          <span class="skill-tag">Flask</span><span class="skill-tag">Next.js</span>
+          <span class="skill-tag">REST APIs</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Databases</div>
+        <div class="skill-list">
+          <span class="skill-tag">PostgreSQL</span><span class="skill-tag">MySQL</span>
+          <span class="skill-tag">SQLite</span><span class="skill-tag">Prisma ORM</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Core CS</div>
+        <div class="skill-list">
+          <span class="skill-tag">Data Structures &amp; Algorithms</span>
+          <span class="skill-tag">OOP</span><span class="skill-tag">OS Concepts</span>
+          <span class="skill-tag">Memory Management</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="container">
+    <div class="section-label">Certifications</div>
+    <h2 class="section-title">Credentials</h2>
+    <div class="cert-list">
+      <div class="cert-card">
+        <div class="cert-icon">✓</div>
+        <div>
+          <div class="cert-name">Machine Learning Specialization</div>
+          <div class="cert-issuer">Stanford Online &amp; DeepLearning.AI</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">✓</div>
+        <div>
+          <div class="cert-name">Neural Networks and Deep Learning</div>
+          <div class="cert-issuer">DeepLearning.AI</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">✓</div>
+        <div>
+          <div class="cert-name">Facial Expression Recognition with PyTorch</div>
+          <div class="cert-issuer">Coursera Project Network</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">✓</div>
+        <div>
+          <div class="cert-name">Graphs Camp — Advanced DSA</div>
+          <div class="cert-issuer">AlgoUniversity</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">Let's Connect</h2>
+    <p class="contact-desc">Open to internships, research collaborations, and engineering opportunities. Reach out — I'd love to hear from you.</p>
+    <div class="contact-links">
+      <a href="mailto:nishantpersonalpns@gmail.com" class="contact-btn primary">
+        <svg width="16" height="16" fill="black" stroke="black" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Email Me
+      </a>
+      <a href="https://www.linkedin.com/in/nishant-singh-a49517311/" target="_blank" class="contact-btn primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" stroke="black" stroke-width="2" fill="black"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/realking46" target="_blank" class="contact-btn primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" stroke="black" stroke-width="2" fill="black"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 Nishant Singh. Built with care.</p>
+</footer>
+
+<script>
+// Navbar scroll effect
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// Close mobile menu on link click
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.querySelector('.nav-links').classList.remove('open');
+  });
+});
+
+// Intersection Observer for scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.edu-card, .project-card, .skill-group, .cert-card, .highlight-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
